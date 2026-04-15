@@ -8,6 +8,9 @@ import AuctionCreatePage from "./views/pages/AuctionCreatePage";
 import AuctionEditPage from "./views/pages/AuctionEditPage";
 import AuctionDetailsPage from "./views/pages/AuctionDetailsPage";
 import AuctionListPage from "./views/pages/AuctionListPage";
+import BidsListPage from "./views/pages/BidsListPage";
+import BidCreatePage from "./views/pages/BidCreatePage";
+import NavbarLayout from "./views/components/NavbarLayout";
 
 const PrivateRoute = ({ children }: any) => {
   const token = localStorage.getItem("token");
@@ -25,7 +28,9 @@ const AppRouter = () => (
       path="/users"
       element={
         <PrivateRoute>
-          <UsersListPage />
+          <NavbarLayout>
+            <UsersListPage />
+          </NavbarLayout>
         </PrivateRoute>
       }
     />
@@ -34,7 +39,9 @@ const AppRouter = () => (
       path="/users/:id"
       element={
         <PrivateRoute>
-          <UserDetailsPage />
+          <NavbarLayout>
+            <UserDetailsPage />
+          </NavbarLayout>
         </PrivateRoute>
       }
     />
@@ -43,7 +50,9 @@ const AppRouter = () => (
       path="/users/:id/edit"
       element={
         <PrivateRoute>
-          <UserEditPage />
+          <NavbarLayout>
+            <UserEditPage />
+          </NavbarLayout>
         </PrivateRoute>
       }
     />
@@ -52,7 +61,9 @@ const AppRouter = () => (
       path="/auctions"
       element={
         <PrivateRoute>
-          <AuctionListPage />
+          <NavbarLayout>
+            <AuctionListPage />
+          </NavbarLayout>
         </PrivateRoute>
       }
     />
@@ -61,7 +72,9 @@ const AppRouter = () => (
       path="/auctions/create"
       element={
         <PrivateRoute>
-          <AuctionCreatePage />
+          <NavbarLayout>
+            <AuctionCreatePage />
+          </NavbarLayout>
         </PrivateRoute>
       }
     />
@@ -70,7 +83,9 @@ const AppRouter = () => (
       path="/auctions/:id/edit"
       element={
         <PrivateRoute>
-          <AuctionEditPage />
+          <NavbarLayout>
+            <AuctionEditPage />
+          </NavbarLayout>
         </PrivateRoute>
       }
     />
@@ -79,7 +94,31 @@ const AppRouter = () => (
       path="/auctions/:id"
       element={
         <PrivateRoute>
-          <AuctionDetailsPage />
+          <NavbarLayout>
+            <AuctionDetailsPage />
+          </NavbarLayout>
+        </PrivateRoute>
+      }
+    />
+
+    <Route
+      path="/auctions/:auctionId/bids"
+      element={
+        <PrivateRoute>
+          <NavbarLayout>
+            <BidsListPage />
+          </NavbarLayout>
+        </PrivateRoute>
+      }
+    />
+
+    <Route
+      path="/auctions/:auctionId/bids/create"
+      element={
+        <PrivateRoute>
+          <NavbarLayout>
+            <BidCreatePage />
+          </NavbarLayout>
         </PrivateRoute>
       }
     />

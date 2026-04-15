@@ -1,11 +1,11 @@
 import { useParams, Link } from "react-router-dom";
-import { useUserViewViewModel } from "../../viewmodels/useUserViewViewModel";
+import { useUserDetailsViewModel } from "../../viewmodels/useUserDetailsViewModel";
 
 export default function UserViewPage() {
   const { id } = useParams();
   const userId = Number(id);
 
-  const { loading, error, user } = useUserViewViewModel(userId);
+  const { loading, error, user } = useUserDetailsViewModel(userId);
 
   if (loading) return <div>Loading user...</div>;
   if (error) return <div>{error}</div>;

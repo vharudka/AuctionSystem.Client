@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { usersService } from "../services/usersService";
 import type { UserResponse } from "../models/UserResponse";
 
-export const useUserViewViewModel = (id: number) => {
+export const useUserDetailsViewModel = (id: number) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [user, setUser] = useState<UserResponse | null>(null);

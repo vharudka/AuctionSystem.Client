@@ -46,7 +46,7 @@ export const useUsersListViewModel = () => {
   const deleteUser = async (id: number) => {
     try {
       await usersService.delete(id);
-      load(); // reload after delete
+      load();
     } catch {
       setError("Failed to delete user");
     }

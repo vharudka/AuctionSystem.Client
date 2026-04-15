@@ -1,10 +1,13 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import LoginPage from "./views/pages/LoginPage";
 import RegisterPage from "./views/pages/RegisterPage";
-import AuctionsPage from "./views/pages/AuctionsPage";
-import UserViewPage from "./views/pages/UserViewPage";
+import UserDetailsPage from "./views/pages/UserDetailsPage";
 import UsersListPage from "./views/pages/UsersListPage";
 import UserEditPage from "./views/pages/UserEditPage";
+import AuctionCreatePage from "./views/pages/AuctionCreatePage";
+import AuctionEditPage from "./views/pages/AuctionEditPage";
+import AuctionDetailsPage from "./views/pages/AuctionDetailsPage";
+import AuctionListPage from "./views/pages/AuctionListPage";
 
 const PrivateRoute = ({ children }: any) => {
   const token = localStorage.getItem("token");
@@ -28,16 +31,16 @@ const AppRouter = () => (
     />
 
     <Route
-      path="/users/view/:id"
+      path="/users/:id"
       element={
         <PrivateRoute>
-          <UserViewPage />
+          <UserDetailsPage />
         </PrivateRoute>
       }
     />
 
     <Route
-      path="/users/edit/:id"
+      path="/users/:id/edit"
       element={
         <PrivateRoute>
           <UserEditPage />
@@ -49,7 +52,34 @@ const AppRouter = () => (
       path="/auctions"
       element={
         <PrivateRoute>
-          <AuctionsPage />
+          <AuctionListPage />
+        </PrivateRoute>
+      }
+    />
+
+    <Route
+      path="/auctions/create"
+      element={
+        <PrivateRoute>
+          <AuctionCreatePage />
+        </PrivateRoute>
+      }
+    />
+
+    <Route
+      path="/auctions/:id/edit"
+      element={
+        <PrivateRoute>
+          <AuctionEditPage />
+        </PrivateRoute>
+      }
+    />
+
+    <Route
+      path="/auctions/:id"
+      element={
+        <PrivateRoute>
+          <AuctionDetailsPage />
         </PrivateRoute>
       }
     />

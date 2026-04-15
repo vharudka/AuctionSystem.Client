@@ -24,7 +24,7 @@ export default function UsersListPage() {
         onChange={e => setQuery({ ...query, search: e.target.value, page: 1 })}
       />
 
-      <table>
+      <table border={1} cellPadding={8}>
         <thead>
           <tr>
             <th onClick={() => toggleSort("name")}>
@@ -36,7 +36,7 @@ export default function UsersListPage() {
             <th onClick={() => toggleSort("username")}>
               Username{sortArrow("username")}
             </th>
-            <th></th>
+            <th>Actions</th>
           </tr>
         </thead>
 
@@ -47,25 +47,22 @@ export default function UsersListPage() {
               <td>{u.surname}</td>
               <td>{u.username}</td>
               <td>
-                <Link to={`/users/view/${u.id}`}>View</Link>
+                <Link to={`/users/${u.id}`}>View</Link>
                 {" | "}
-                <Link to={`/users/edit/${u.id}`}>Edit</Link>
+                <Link to={`/users/${u.id}/edit`}>Edit</Link>
                 {" | "}
-                <button
-                  onClick={() => {
+                <Link
+                  to="#"
+                  onClick={e => {
+                    e.preventDefault();
                     if (confirm(`Delete user ${u.name} ${u.surname}?`)) {
                       deleteUser(u.id);
                     }
                   }}
-                  style={{
-                    color: "red",
-                    cursor: "pointer",
-                    background: "none",
-                    border: "none"
-                  }}
+                  style={{ color: "red" }}
                 >
                   Delete
-                </button>
+                </Link>
               </td>
             </tr>
           ))}
@@ -81,11 +78,11 @@ export default function UsersListPage() {
         </button>
 
         <span>
-          Page {data.page} of {Math.ceil(data.totalCount / data.pageSize)}
+          Page {data.page} of {data.totalCount}
         </span>
 
         <button
-          disabled={data.page * data.pageSize >= data.totalCount}
+          disabled={data.page >= data.totalCount}
           onClick={() => setQuery({ ...query, page: data.page + 1 })}
         >
           Next

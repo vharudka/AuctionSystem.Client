@@ -4,7 +4,7 @@ import type { BidQueryParameters } from "../models/BidQueryParameters";
 import type { PagedResult } from "../models/PagedResult";
 import type { BidResponse } from "../models/BidResponse";
 
-export const useBidsListViewModel = (auctionId: number) => {
+export const useBidListViewModel = (auctionId: number) => {
   const [data, setData] = useState<PagedResult<BidResponse> | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -20,7 +20,6 @@ export const useBidsListViewModel = (auctionId: number) => {
     try {
       setLoading(true);
       setError("");
-
       const res = await bidsService.getAll(auctionId, query);
       setData(res.data);
     } catch {
@@ -31,8 +30,8 @@ export const useBidsListViewModel = (auctionId: number) => {
   };
 
   useEffect(() => {
-    load();
-  }, [query]);
+    if (auctionId) load();
+  }, [auctionId, query]);
 
   const toggleSort = (column: string) => {
     if (query.sortBy === column) {
@@ -42,12 +41,17 @@ export const useBidsListViewModel = (auctionId: number) => {
     }
   };
 
+  const page = data?.page ?? query.page;
+  const totalPages = data ? Math.ceil(data.totalCount / data.pageSize) : 1;
+
   return {
     data,
     loading,
     error,
     query,
     setQuery,
-    toggleSort
+    toggleSort,
+    page,
+    totalPages
   };
 };

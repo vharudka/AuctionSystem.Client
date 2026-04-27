@@ -1,24 +1,31 @@
 import { useState, useEffect } from "react";
 import { auctionsService } from "../services/auctionsService";
+import { categoryService } from "../services/categoryService";
 import type { AuctionQueryParameters } from "../models/AuctionQueryParameters";
 import type { AuctionResponse } from "../models/AuctionResponse";
+import type { CategoryResponse } from "../models/CategoryResponse";
 
 export const useAuctionListViewModel = () => {
   const [items, setItems] = useState<AuctionResponse[]>([]);
+  const [categories, setCategories] = useState<CategoryResponse[]>([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   const [query, setQuery] = useState<AuctionQueryParameters>({
-    category: "",
+    categoryId: undefined,
     status: undefined,
     search: "",
     sortBy: "",
     desc: false,
     page: 1,
-    pageSize: 10 // fixed
+    pageSize: 10
   });
+
+  useEffect(() => {
+    categoryService.getAll().then(res => setCategories(res.data));
+  }, []);
 
   const load = async () => {
     try {
@@ -52,6 +59,7 @@ export const useAuctionListViewModel = () => {
 
   return {
     items,
+    categories,
     page,
     totalPages,
     loading,

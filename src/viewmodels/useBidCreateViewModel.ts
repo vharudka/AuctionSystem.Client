@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { bidsService } from "../services/bidsService";
-import type { CreateBidRequest } from "../models/CreateBidRequest";
+import type { BidCreateRequest } from "../models/BidCreateRequest";
 
 export const useBidCreateViewModel = (auctionId: number) => {
   const [amount, setAmount] = useState("");
@@ -19,7 +19,7 @@ export const useBidCreateViewModel = (auctionId: number) => {
       return;
     }
 
-    const request: CreateBidRequest = { amount: value };
+    const request: BidCreateRequest = { amount: value };
 
     try {
       setLoading(true);

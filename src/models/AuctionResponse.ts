@@ -3,6 +3,7 @@ export interface AuctionResponse {
   title: string;
   description: string;
   category: string;
+  categoryId: number;
   startingPrice: number;
   currentPrice: number;
   startDate: string;

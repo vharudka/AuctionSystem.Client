@@ -1,5 +1,5 @@
 export interface AuctionQueryParameters {
-  category?: string;
+  categoryId?: number;
   status?: string;
   search?: string;
   sortBy?: string;

@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { usersService } from "../services/usersService";
-import type { UpdateUserRequest } from "../models/UpdateUserRequest";
+import type { UserUpdateRequest } from "../models/UserUpdateRequest";
 import type { UserResponse } from "../models/UserResponse";
 
 export const useUserEditViewModel = (id: number) => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [form, setForm] = useState<UpdateUserRequest>({
+  const [form, setForm] = useState<UserUpdateRequest>({
     name: "",
     surname: "",
     password: null

@@ -1,13 +1,15 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { auctionsService } from "../services/auctionsService";
-import type { CreateAuctionRequest } from "../models/CreateAuctionRequest";
+import { categoryService } from "../services/categoryService";
+import type { AuctionCreateRequest } from "../models/AuctionCreateRequest";
+import type { CategoryResponse } from "../models/CategoryResponse";
 
 export const useAuctionCreateViewModel = () => {
   const [form, setForm] = useState({
     title: "",
     description: "",
     startingPrice: 0,
-    category: "",
+    categoryId: 0,
 
     startDateLocal: "",
     startDate: "",
@@ -16,26 +18,33 @@ export const useAuctionCreateViewModel = () => {
     endDate: ""
   });
 
+  const [categories, setCategories] = useState<CategoryResponse[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    categoryService.getAll().then(res => {
+      setCategories(res.data);
+    });
+  }, []);
 
   const submit = async () => {
     try {
       setLoading(true);
       setError("");
 
-      const request: CreateAuctionRequest = {
+      const request: AuctionCreateRequest = {
         title: form.title,
         description: form.description,
         startingPrice: form.startingPrice,
-        category: form.category,
+        categoryId: form.categoryId,
         startDate: form.startDate,
         endDate: form.endDate
       };
 
       const res = await auctionsService.create(request);
       return res.data;
-    } catch (err: any) {
+    } catch {
       setError("Failed to create auction");
       return null;
     } finally {
@@ -46,6 +55,7 @@ export const useAuctionCreateViewModel = () => {
   return {
     form,
     setForm,
+    categories,
     loading,
     error,
     submit

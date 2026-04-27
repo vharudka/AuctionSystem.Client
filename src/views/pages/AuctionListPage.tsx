@@ -4,6 +4,7 @@ import { useAuctionListViewModel } from "../../viewmodels/useAuctionListViewMode
 export default function AuctionListPage() {
   const {
     items,
+    categories,
     page,
     totalPages,
     loading,
@@ -27,27 +28,37 @@ export default function AuctionListPage() {
   };
 
   return (
-    <div>
-      <h1>Auctions</h1>
+    <div className="page-container">
+      <h1 className="page-title">Auctions</h1>
 
       {/* Filters */}
-      <div style={{ marginBottom: "20px" }}>
+      <div className="filter-bar">
         <input
           placeholder="Search..."
           value={query.search}
           onChange={e => setQuery({ ...query, search: e.target.value, page: 1 })}
         />
 
+        {/* Category filter */}
         <select
-          value={query.category}
-          onChange={e => setQuery({ ...query, category: e.target.value, page: 1 })}
+          value={query.categoryId ?? ""}
+          onChange={e =>
+            setQuery({
+              ...query,
+              categoryId: e.target.value ? Number(e.target.value) : undefined,
+              page: 1
+            })
+          }
         >
           <option value="">All Categories</option>
-          <option value="Electronics">Electronics</option>
-          <option value="Fashion">Fashion</option>
-          <option value="Home">Home</option>
+          {categories.map(c => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
         </select>
 
+        {/* Status filter */}
         <select
           value={query.status ?? ""}
           onChange={e =>
@@ -66,28 +77,30 @@ export default function AuctionListPage() {
       </div>
 
       {loading && <div>Loading...</div>}
-      {error && <div style={{ color: "red" }}>{error}</div>}
+      {error && <div className="form-error">{error}</div>}
 
-      <table border={1} cellPadding={8}>
+      <table className="table">
         <thead>
           <tr>
-            <th onClick={() => sortBy("title")} style={{ cursor: "pointer" }}>
+            <th onClick={() => sortBy("title")}>
               Title {query.sortBy === "title" && (query.desc ? "▼" : "▲")}
             </th>
 
-            <th onClick={() => sortBy("currentPrice")} style={{ cursor: "pointer" }}>
+            <th onClick={() => sortBy("currentPrice")}>
               Current Price {query.sortBy === "currentPrice" && (query.desc ? "▼" : "▲")}
             </th>
 
             <th>Status</th>
 
-            <th onClick={() => sortBy("startDate")} style={{ cursor: "pointer" }}>
+            <th onClick={() => sortBy("startDate")}>
               Start Date {query.sortBy === "startDate" && (query.desc ? "▼" : "▲")}
             </th>
 
-            <th onClick={() => sortBy("endDate")} style={{ cursor: "pointer" }}>
+            <th onClick={() => sortBy("endDate")}>
               End Date {query.sortBy === "endDate" && (query.desc ? "▼" : "▲")}
             </th>
+
+            <th>Category</th>
 
             <th>Actions</th>
           </tr>
@@ -101,20 +114,31 @@ export default function AuctionListPage() {
               <td>{a.status}</td>
               <td>{new Date(a.startDate).toLocaleDateString()}</td>
               <td>{new Date(a.endDate).toLocaleDateString()}</td>
+              <td>{a.category}</td>
 
               <td>
-                <Link to={`/auctions/${a.id}`}>Details</Link>{" | "}
-                <Link to={`/auctions/${a.id}/edit`}>Edit</Link>{" | "}
-                <Link
-                  to="#"
+                <Link className="action-link" to={`/auctions/${a.id}`}>
+                  View
+                </Link>{" "}
+                |{" "}
+                <Link className="action-link" to={`/auctions/${a.id}/edit`}>
+                  Edit
+                </Link>{" "}
+                |{" "}
+                <Link className="action-link" to={`/auctions/${a.id}/bids`}>
+                  Bids
+                </Link>{" "}
+                |{" "}
+                <a
+                  href="#"
+                  className="action-delete"
                   onClick={(e) => {
                     e.preventDefault();
                     onDelete(a.id);
                   }}
-                  style={{ color: "red" }}
                 >
                   Delete
-                </Link>
+                </a>
               </td>
             </tr>
           ))}
@@ -122,7 +146,7 @@ export default function AuctionListPage() {
       </table>
 
       {/* Pagination */}
-      <div style={{ marginTop: "20px" }}>
+      <div className="pagination">
         <button
           disabled={page <= 1}
           onClick={() => setQuery({ ...query, page: page - 1 })}
@@ -130,7 +154,7 @@ export default function AuctionListPage() {
           Prev
         </button>
 
-        <span style={{ margin: "0 10px" }}>
+        <span>
           Page {page} / {totalPages}
         </span>
 

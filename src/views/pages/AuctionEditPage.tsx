@@ -1,23 +1,26 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { useEffect } from "react";
-import { useAuctionUpdateViewModel } from "../../viewmodels/useAuctionEditViewModel";
+import { useAuctionEditViewModel } from "../../viewmodels/useAuctionEditViewModel";
 
-export default function UpdateAuctionPage() {
+export default function AuctionEditPage() {
   const { id } = useParams();
   const navigate = useNavigate();
 
   const {
     form,
     setForm,
+    categories,
     loading,
     error,
     loadAuction,
     submit
-  } = useAuctionUpdateViewModel();
+  } = useAuctionEditViewModel();
 
   useEffect(() => {
-    if (id) loadAuction(Number(id));
-  }, [id]);
+    if (id && categories.length > 0) {
+      loadAuction(Number(id));
+    }
+  }, [id, categories]);
 
   const onSubmit = async () => {
     const updated = await submit(Number(id));
@@ -25,36 +28,49 @@ export default function UpdateAuctionPage() {
   };
 
   return (
-    <div>
-      <h1>Update Auction</h1>
+    <div className="page-container">
+      <h1 className="page-title">Update Auction</h1>
 
-      <div>
-        <label>Title</label>
+      <div className="form-group">
+        <label className="form-label">Title</label>
         <input
+          className="form-input"
           value={form.title}
           onChange={e => setForm({ ...form, title: e.target.value })}
         />
       </div>
 
-      <div>
-        <label>Description</label>
+      <div className="form-group">
+        <label className="form-label">Description</label>
         <textarea
+          className="form-textarea"
           value={form.description}
           onChange={e => setForm({ ...form, description: e.target.value })}
         />
       </div>
 
-      <div>
-        <label>Category</label>
-        <input
-          value={form.category}
-          onChange={e => setForm({ ...form, category: e.target.value })}
-        />
+      <div className="form-group">
+        <label className="form-label">Category</label>
+        <select
+          className="form-input"
+          value={form.categoryId}
+          onChange={e =>
+            setForm({ ...form, categoryId: Number(e.target.value) })
+          }
+        >
+          <option value={0}>Select category</option>
+          {categories.map(c => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
+        </select>
       </div>
 
-      <div>
-        <label>Starting Price</label>
+      <div className="form-group">
+        <label className="form-label">Starting Price</label>
         <input
+          className="form-input"
           type="number"
           value={form.startingPrice}
           onChange={e =>
@@ -63,9 +79,10 @@ export default function UpdateAuctionPage() {
         />
       </div>
 
-      <div>
-        <label>Start Date</label>
+      <div className="form-group">
+        <label className="form-label">Start Date</label>
         <input
+          className="form-input"
           type="datetime-local"
           value={form.startDateLocal}
           onChange={e => {
@@ -76,9 +93,10 @@ export default function UpdateAuctionPage() {
         />
       </div>
 
-      <div>
-        <label>End Date</label>
+      <div className="form-group">
+        <label className="form-label">End Date</label>
         <input
+          className="form-input"
           type="datetime-local"
           value={form.endDateLocal}
           onChange={e => {
@@ -89,11 +107,17 @@ export default function UpdateAuctionPage() {
         />
       </div>
 
-      {error && <div style={{ color: "red" }}>{error}</div>}
+      {error && <div className="form-error">{error}</div>}
 
-      <button disabled={loading} onClick={onSubmit}>
+      <button className="form-button" disabled={loading} onClick={onSubmit}>
         {loading ? "Updating..." : "Update Auction"}
       </button>
+
+      <br />
+      <br />
+      <Link className="action-link" to={"/auctions/"}>
+         Back to List
+      </Link>
     </div>
   );
 }

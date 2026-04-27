@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { auctionsService } from "../services/auctionsService";
-import type { UpdateAuctionRequest } from "../models/UpdateAuctionRequest";
+import { categoryService } from "../services/categoryService";
+import type { AuctionUpdateRequest } from "../models/AuctionUpdateRequest";
+import type { CategoryResponse } from "../models/CategoryResponse";
 
-export const useAuctionUpdateViewModel = () => {
+export const useAuctionEditViewModel = () => {
   const [form, setForm] = useState({
     title: "",
     description: "",
-    category: "",
+    categoryId: 0,
     startingPrice: 0,
 
     startDateLocal: "",
@@ -16,8 +18,15 @@ export const useAuctionUpdateViewModel = () => {
     endDate: ""
   });
 
+  const [categories, setCategories] = useState<CategoryResponse[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    categoryService.getAll().then(res => {
+      setCategories(res.data);
+    });
+  }, []);
 
   const loadAuction = async (id: number) => {
     try {
@@ -28,7 +37,7 @@ export const useAuctionUpdateViewModel = () => {
       setForm({
         title: a.title,
         description: a.description,
-        category: a.category,
+        categoryId: a.categoryId,
         startingPrice: a.startingPrice,
 
         startDateLocal: a.startDate.slice(0, 16),
@@ -49,10 +58,10 @@ export const useAuctionUpdateViewModel = () => {
       setLoading(true);
       setError("");
 
-      const request: UpdateAuctionRequest = {
+      const request: AuctionUpdateRequest = {
         title: form.title,
         description: form.description,
-        category: form.category,
+        categoryId: form.categoryId,
         startingPrice: form.startingPrice,
         startDate: form.startDate,
         endDate: form.endDate
@@ -71,6 +80,7 @@ export const useAuctionUpdateViewModel = () => {
   return {
     form,
     setForm,
+    categories,
     loading,
     error,
     loadAuction,

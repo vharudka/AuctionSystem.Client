@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
 import { useUsersListViewModel } from "../../viewmodels/useUsersListViewModel";
+import "../../App.css";
 
 export default function UsersListPage() {
   const { data, loading, error, query, setQuery, toggleSort, deleteUser } =
     useUsersListViewModel();
 
-  if (loading) return <div>Loading users...</div>;
-  if (error) return <div>{error}</div>;
-  if (!data) return <div>No data</div>;
+  if (loading) return <div className="page-container">Loading users...</div>;
+  if (error) return <div className="page-container form-error">{error}</div>;
+  if (!data) return <div className="page-container">No data</div>;
 
   const sortArrow = (column: string) => {
     if (query.sortBy !== column) return "";
@@ -15,16 +16,19 @@ export default function UsersListPage() {
   };
 
   return (
-    <div>
-      <h1>Users</h1>
+    <div className="page-container">
+      <h1 className="page-title">Users</h1>
 
-      <input
-        placeholder="Search..."
-        value={query.search ?? ""}
-        onChange={e => setQuery({ ...query, search: e.target.value, page: 1 })}
-      />
+      {/* Search */}
+      <div className="filter-bar">
+        <input
+          placeholder="Search..."
+          value={query.search ?? ""}
+          onChange={e => setQuery({ ...query, search: e.target.value, page: 1 })}
+        />
+      </div>
 
-      <table border={1} cellPadding={8}>
+      <table className="table">
         <thead>
           <tr>
             <th onClick={() => toggleSort("name")}>
@@ -47,29 +51,34 @@ export default function UsersListPage() {
               <td>{u.surname}</td>
               <td>{u.username}</td>
               <td>
-                <Link to={`/users/${u.id}`}>View</Link>
+                <Link className="action-link" to={`/users/${u.id}`}>
+                  View
+                </Link>
                 {" | "}
-                <Link to={`/users/${u.id}/edit`}>Edit</Link>
+                <Link className="action-link" to={`/users/${u.id}/edit`}>
+                  Edit
+                </Link>
                 {" | "}
-                <Link
-                  to="#"
+                <a
+                  href="#"
+                  className="action-delete"
                   onClick={e => {
                     e.preventDefault();
                     if (confirm(`Delete user ${u.name} ${u.surname}?`)) {
                       deleteUser(u.id);
                     }
                   }}
-                  style={{ color: "red" }}
                 >
                   Delete
-                </Link>
+                </a>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
 
-      <div>
+      {/* Pagination */}
+      <div className="pagination">
         <button
           disabled={data.page === 1}
           onClick={() => setQuery({ ...query, page: data.page - 1 })}
@@ -78,11 +87,11 @@ export default function UsersListPage() {
         </button>
 
         <span>
-          Page {data.page} of {data.totalCount}
+          Page {data.page} of {data.totalPages}
         </span>
 
         <button
-          disabled={data.page >= data.totalCount}
+          disabled={data.page >= data.totalPages}
           onClick={() => setQuery({ ...query, page: data.page + 1 })}
         >
           Next

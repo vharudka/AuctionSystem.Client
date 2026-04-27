@@ -10,28 +10,65 @@ export default function AuctionDetailsPage() {
     if (id) load(Number(id));
   }, [id]);
 
-  if (loading) return <div>Loading...</div>;
-  if (error) return <div style={{ color: "red" }}>{error}</div>;
-  if (!auction) return <div>No auction found</div>;
+  if (loading) return <div className="page-container">Loading...</div>;
+  if (error) return <div className="page-container form-error">{error}</div>;
+  if (!auction) return <div className="page-container">No auction found</div>;
 
   return (
-    <div>
-      <h1>{auction.title}</h1>
+    <div className="page-container">
+      <h1 className="page-title">{auction.title}</h1>
 
-      <p><strong>Description:</strong> {auction.description}</p>
-      <p><strong>Category:</strong> {auction.category}</p>
+      <div className="details-row">
+        <span className="details-label">Description:</span>
+        {auction.description}
+      </div>
 
-      <p><strong>Starting Price:</strong> ${auction.startingPrice}</p>
-      <p><strong>Current Price:</strong> ${auction.currentPrice}</p>
+      <div className="details-row">
+        <span className="details-label">Category:</span>
+        {auction.category}
+      </div>
 
-      <p><strong>Status:</strong> {auction.status}</p>
+      <div className="details-row">
+        <span className="details-label">Starting Price:</span>
+        ${auction.startingPrice}
+      </div>
 
-      <p><strong>Start Date:</strong> {new Date(auction.startDate).toLocaleString()}</p>
-      <p><strong>End Date:</strong> {new Date(auction.endDate).toLocaleString()}</p>
+      <div className="details-row">
+        <span className="details-label">Current Price:</span>
+        ${auction.currentPrice}
+      </div>
 
-      <p><strong>Owner ID:</strong> {auction.ownerId}</p>
+      <div className="details-row">
+        <span className="details-label">Status:</span>
+        {auction.status}
+      </div>
 
-      <Link to={`/auctions/${auction.id}/edit`}>Edit Auction</Link>
+      <div className="details-row">
+        <span className="details-label">Start Date:</span>
+        {new Date(auction.startDate).toLocaleString()}
+      </div>
+
+      <div className="details-row">
+        <span className="details-label">End Date:</span>
+        {new Date(auction.endDate).toLocaleString()}
+      </div>
+
+      <div className="details-row">
+        <span className="details-label">Owner ID:</span>
+        {auction.ownerId}
+      </div>
+
+      <Link className="action-link" to={`/auctions/${auction.id}/edit`}>
+        Edit
+      </Link>
+      <br />
+      <Link className="action-link" to={"/auctions/"}>
+         Back to List
+      </Link>
+      <br />
+      <Link className="action-link" to={`/auctions/${auction.id}/bids/create`}>
+        Create Bid
+      </Link>
     </div>
   );
 }

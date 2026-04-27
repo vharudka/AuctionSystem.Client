@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLoginViewModel } from "../../viewmodels/useLoginViewModel";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 const LoginPage = () => {
   const { login, loading, error } = useLoginViewModel();
@@ -16,29 +16,44 @@ const LoginPage = () => {
   };
 
   return (
-    <div>
-      <h1>Login</h1>
+    <div className="page-container">
+      <h1 className="page-title">Login</h1>
 
       <form onSubmit={submit}>
-        <input
-          placeholder="Username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-        />
+        <div className="form-group">
+          <label className="form-label">Username</label>
+          <input
+            className="form-input"
+            placeholder="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
+        </div>
 
-        <input
-          placeholder="Password"
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+        <div className="form-group">
+          <label className="form-label">Password</label>
+          <input
+            className="form-input"
+            placeholder="Password"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
 
-        {error && <p style={{ color: "red" }}>{error}</p>}
+        {error && <p className="form-error">{error}</p>}
 
-        <button disabled={loading}>
+        <button className="form-button" disabled={loading}>
           {loading ? "Loading..." : "Login"}
         </button>
       </form>
+
+      <p>
+        Don't have an account?{" "}
+        <Link className="action-link" to="/register">
+          Register here
+        </Link>
+      </p>
     </div>
   );
 };

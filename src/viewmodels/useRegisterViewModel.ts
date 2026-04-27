@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { usersService } from "../services/usersService.ts";
-import type { CreateUserRequest } from "../models/CreateUserRequest";
+import type { UserCreateRequest } from "../models/UserCreateRequest.ts";
 
 export const useRegisterViewModel = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const register = async (data: CreateUserRequest) => {
+  const register = async (data: UserCreateRequest) => {
     try {
       setLoading(true);
       setError("");

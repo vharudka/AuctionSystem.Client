@@ -1,37 +1,49 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 export default function Navbar() {
-  const linkStyle = ({ isActive }: { isActive: boolean }) => ({
-    marginRight: "20px",
-    fontWeight: isActive ? "bold" : "normal",
-    textDecoration: "none",
-    color: isActive ? "black" : "#555"
-  });
+  const navigate = useNavigate();
+
+  const logout = () => {
+    localStorage.removeItem("token");
+    navigate("/login");
+  };
 
   return (
-    <nav
-      style={{
-        padding: "12px",
-        borderBottom: "1px solid #ccc",
-        marginBottom: "20px",
-        fontSize: "18px"
-      }}
-    >
-      <NavLink to="/auctions" style={linkStyle}>
-        Auctions
-      </NavLink>
+    <nav className="navbar">
+      <div className="navbar-left">
+        <NavLink
+          to="/auctions"
+          className={({ isActive }) =>
+            isActive ? "navbar-link navbar-link-active" : "navbar-link"
+          }
+        >
+          Auctions
+        </NavLink>
 
-      <NavLink to="/users" style={linkStyle}>
-        Users
-      </NavLink>
+        <NavLink
+          to="/users"
+          className={({ isActive }) =>
+            isActive ? "navbar-link navbar-link-active" : "navbar-link"
+          }
+        >
+          Users
+        </NavLink>
 
-      <NavLink to="/users/create" style={linkStyle}>
-        Create User
-      </NavLink>
+        <NavLink
+          to="/auctions/create"
+          className={({ isActive }) =>
+            isActive ? "navbar-link navbar-link-active" : "navbar-link"
+          }
+        >
+          Create Auction
+        </NavLink>
+      </div>
 
-      <NavLink to="/auctions/create" style={linkStyle}>
-        Create Auction
-      </NavLink>
+      <div className="navbar-right">
+        <button className="logout-button" onClick={logout}>
+          Logout
+        </button>
+      </div>
     </nav>
   );
 }

@@ -1,7 +1,7 @@
-export interface UpdateAuctionRequest {
+export interface AuctionUpdateRequest {
   title: string;
   description: string;
-  category: string;
+  categoryId: number;
   startingPrice: number;
   startDate: string;
   endDate: string;

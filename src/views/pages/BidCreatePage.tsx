@@ -9,16 +9,19 @@ export default function BidCreatePage() {
     useBidCreateViewModel(id);
 
   return (
-    <div>
-      <h1>Place a Bid</h1>
+    <div className="page-container">
+      <h1 className="page-title">Place a Bid</h1>
 
       <p>
-        <Link to={`/auctions/${id}`}>Back to Auction</Link>
+        <Link className="action-link" to={`/auctions/${id}`}>
+          Back to Auction
+        </Link>
       </p>
 
-      <div>
-        <label>Bid Amount:</label>
+      <div className="form-group">
+        <label className="form-label">Bid Amount</label>
         <input
+          className="form-input"
           type="number"
           value={amount}
           onChange={e => setAmount(e.target.value)}
@@ -27,10 +30,14 @@ export default function BidCreatePage() {
         />
       </div>
 
-      {error && <div style={{ color: "red" }}>{error}</div>}
-      {success && <div style={{ color: "green" }}>Bid placed successfully!</div>}
+      {error && <div className="form-error">{error}</div>}
+      {success && (
+        <div style={{ color: "green", marginTop: "10px" }}>
+          Bid placed successfully!
+        </div>
+      )}
 
-      <button onClick={submit} disabled={loading}>
+      <button className="form-button" onClick={submit} disabled={loading}>
         {loading ? "Submitting..." : "Submit Bid"}
       </button>
     </div>

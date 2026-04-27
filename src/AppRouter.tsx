@@ -8,7 +8,7 @@ import AuctionCreatePage from "./views/pages/AuctionCreatePage";
 import AuctionEditPage from "./views/pages/AuctionEditPage";
 import AuctionDetailsPage from "./views/pages/AuctionDetailsPage";
 import AuctionListPage from "./views/pages/AuctionListPage";
-import BidsListPage from "./views/pages/BidsListPage";
+import BidsListPage from "./views/pages/BidListPage";
 import BidCreatePage from "./views/pages/BidCreatePage";
 import NavbarLayout from "./views/components/NavbarLayout";
 

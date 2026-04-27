@@ -1,8 +1,8 @@
-export interface CreateAuctionRequest {
+export interface AuctionCreateRequest {
   title: string;
   description: string;
   startingPrice: number;
   startDate: string;
   endDate: string;
-  category: string;
+  categoryId: number;
 }
